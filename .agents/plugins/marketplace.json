@@ -1,0 +1,17 @@
+{
+  "name": "draft",
+  "interface": {
+    "displayName": "Draft"
+  },
+  "plugins": [
+    {
+      "name": "draft",
+      "source": "./plugins/draft",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

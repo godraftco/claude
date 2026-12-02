@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- The plugin installs in Codex as well as Claude Code: `codex plugin marketplace add godraftco/claude`, then `codex plugin add draft@draft`. Draft OS and the brain take a sign-in from Codex since the same day.
+- In Codex the commands are typed with a dollar sign (`$draft:setup`), the session-start note and the per-message hook run once you trust them under `/hooks`, and Codex asks before a write through either connector. That last part is the connectors' approval settings, since Codex has no hook that can ask: a tool that isn't a listed read asks unless you told Codex's prompt to remember your yes for it, and a run with approvals off refuses the write.
+- The `draft-researcher` agent stays Claude Code's alone: a Codex plugin can't carry one.
+- Claude Code no longer asks before `universe_overview`, `universe_card` and `universe_signals`, three Draft OS reads the write guard had taken for writes.
+- The check holds Codex's reads, connectors and version to Claude Code's.
+
 ## 0.3.0
 
 - `/draft:post-meeting`: post one of your own Wispr meetings to the team's meetings channel as the Draft Meetings bot, in the house shape, with the summary and transcript in its thread and your name on it, then record it in the brain. It reads the meeting through your own Wispr connector and posts through the brain's `post_meeting` tool, which checks the post, shows you a preview and posts only on your yes. Before any post, Claude Code asks you, as for every other write.

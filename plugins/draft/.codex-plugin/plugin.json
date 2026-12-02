@@ -1,0 +1,30 @@
+{
+  "name": "draft",
+  "version": "0.4.0",
+  "description": "Draft's shared context for Claude Code and Codex: Draft OS and the company brain, a note at the start of each session, titles that may bear on each message, and skills and commands for using and writing back to them.",
+  "author": {
+    "name": "Draft"
+  },
+  "repository": "https://github.com/godraftco/claude",
+  "homepage": "https://github.com/godraftco/claude",
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "Draft",
+    "shortDescription": "Draft OS and the company brain",
+    "longDescription": "Draft's shared context: Draft OS for brands, their data, money and credit, and the company brain for people, meetings, decisions and what's open, with skills for using them and writing back. Every fact sits behind your own Draft sign-in.",
+    "developerName": "Draft",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/godraftco/claude",
+    "defaultPrompt": [
+      "What do I owe this week, and what's overdue?",
+      "Prepare me for a call with a company I name."
+    ]
+  }
+}
