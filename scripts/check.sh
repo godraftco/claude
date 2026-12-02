@@ -8,7 +8,7 @@ ok()   { printf 'ok    %s\n' "$1"; }
 bad()  { printf 'FAIL  %s\n' "$1"; FAILS=$((FAILS + 1)); }
 
 PLUGIN=plugins/draft
-SESSION_CAP=1200      # characters in the session-start note
+SESSION_CAP=1200     # characters in each session-start note
 SKILL_CAP=4000        # characters in each SKILL.md and agent file
 LISTING_CAP=1536      # characters Claude Code shows of a skill's description
 
@@ -41,27 +41,32 @@ fi
 HOOKCMDS="$(python3 - "$PLUGIN" <<'EOF'
 import json, os, re, sys
 root = sys.argv[1]
-cfg = json.load(open(os.path.join(root, "hooks/hooks.json")))
-pat = re.compile(r'^bash "\$\{CLAUDE_PLUGIN_ROOT\}/(hooks/[A-Za-z0-9_-]+\.sh)"$')
-for event, groups in cfg["hooks"].items():
-    for g in groups:
-        for h in g["hooks"]:
-            m = pat.match(h.get("command", "")) if h.get("type") == "command" else None
-            if not m or not os.path.isfile(os.path.join(root, m.group(1))):
-                print(f"{event}: {h.get('type')} {h.get('command', '')!r}")
+# Claude Code's hooks, then Codex's: Codex names the plugin's folder PLUGIN_ROOT, and its session-start hook says
+# which note it wants with one fixed word.
+FILES = {"hooks/hooks.json": r'^bash "\$\{CLAUDE_PLUGIN_ROOT\}/(hooks/[A-Za-z0-9_-]+\.sh)"$',
+         "hooks/codex-hooks.json": r'^bash "\$\{PLUGIN_ROOT\}/(hooks/[A-Za-z0-9_-]+\.sh)"(?: codex)?$'}
+for name, shape in FILES.items():
+    cfg = json.load(open(os.path.join(root, name)))
+    pat = re.compile(shape)
+    for event, groups in cfg["hooks"].items():
+        for g in groups:
+            for h in g["hooks"]:
+                m = pat.match(h.get("command", "")) if h.get("type") == "command" else None
+                if not m or not os.path.isfile(os.path.join(root, m.group(1))):
+                    print(f"{name} {event}: {h.get('type')} {h.get('command', '')!r}")
 EOF
 )"
 if [ -z "$HOOKCMDS" ]; then ok "every hook runs a script inside the plugin"; else printf '%s\n' "$HOOKCMDS"; bad "a hook runs something other than a script inside the plugin"; fi
 
-# hooks.json, .mcp.json and every script name no host but the brain and Draft OS.
-HOSTS="$(printf '%s\n' "$FILES" | grep -E '(^|/)(hooks\.json|\.mcp\.json)$|\.(sh|js)$' | xargs perl -ne '
+# Both hook files, both connector files and every script name no host but the brain and Draft OS.
+HOSTS="$(printf '%s\n' "$FILES" | grep -E '(^|/)([a-z-]*hooks\.json|[a-z.]*\.mcp\.json)$|\.(sh|js)$' | xargs perl -ne '
   while (/\b((?:[a-z0-9-]+\.)+(?:com|net|org|io|ai|dev|app|co|finance|xyz|me|cloud|so|link|site|info))\b/gi) {
     my $h = lc $1;
     print "$ARGV:$.: $h\n" unless $h =~ /^(brain|admin)\.draft[.]finance$/;
   }
   print "$ARGV:$.: an IP address\n" if /\b\d{1,3}(\.\d{1,3}){3}\b/;
   close ARGV if eof')"
-if [ -z "$HOSTS" ]; then ok "hooks, scripts and .mcp.json name only the brain and Draft OS"; else printf '%s\n' "$HOSTS"; bad "a host other than the brain or Draft OS"; fi
+if [ -z "$HOSTS" ]; then ok "hooks, scripts and both connector files name only the brain and Draft OS"; else printf '%s\n' "$HOSTS"; bad "a host other than the brain or Draft OS"; fi
 
 # --- no em or en dashes (or their cousins) -----------------------------------------------------------------------
 DASHES="$(printf '%s\n' "$FILES" | xargs perl -CSD -ne 'print "$ARGV:$.: $_" if /[\x{2012}-\x{2015}]/; close ARGV if eof' 2>/dev/null)"
@@ -69,8 +74,10 @@ if [ -z "$DASHES" ]; then ok "no em or en dashes"; else printf '%s\n' "$DASHES";
 
 # --- sizes ------------------------------------------------------------------------------------------------------
 chars() { perl -CSD -0777 -ne 'print length' "$1"; }
-n="$(chars "$PLUGIN/hooks/session-start.md")"
-if [ "$n" -lt "$SESSION_CAP" ]; then ok "session-start note: $n characters (cap $SESSION_CAP)"; else bad "session-start note is $n characters, over $SESSION_CAP"; fi
+for note in session-start.md session-start.codex.md; do
+  n="$(chars "$PLUGIN/hooks/$note")"
+  if [ "$n" -lt "$SESSION_CAP" ]; then ok "$note: $n characters (cap $SESSION_CAP)"; else bad "$note is $n characters, over $SESSION_CAP"; fi
+done
 for f in $PLUGIN/skills/*/SKILL.md $PLUGIN/agents/*.md; do
   n="$(chars "$f")"
   if [ "$n" -lt "$SKILL_CAP" ]; then ok "$f: $n characters (cap $SKILL_CAP)"; else bad "$f is $n characters, over $SKILL_CAP"; fi
@@ -88,6 +95,9 @@ done
 
 # --- version ----------------------------------------------------------------------------------------------------
 VERSION="$(python3 -c 'import json; print(json.load(open("plugins/draft/.claude-plugin/plugin.json"))["version"])')"
+CODEX_VERSION="$(python3 -c 'import json; print(json.load(open("plugins/draft/.codex-plugin/plugin.json"))["version"])')"
+if [ "$CODEX_VERSION" = "$VERSION" ]; then ok "Claude Code's and Codex's manifests are both $VERSION"
+else bad "Codex's manifest is $CODEX_VERSION and Claude Code's is $VERSION: they ship together, so bump both"; fi
 if grep -q "^## $VERSION\$" CHANGELOG.md; then ok "CHANGELOG has an entry for $VERSION"; else bad "CHANGELOG.md has no '## $VERSION' entry"; fi
 if [ -n "$BASE_REF" ]; then
   OLD="$(git show "origin/$BASE_REF:plugins/draft/.claude-plugin/plugin.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])' 2>/dev/null)"

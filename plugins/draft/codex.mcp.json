@@ -1,0 +1,186 @@
+{
+  "mcpServers": {
+    "draft-os": {
+      "type": "http",
+      "url": "https://admin.draft.finance/mcp",
+      "default_tools_approval_mode": "prompt",
+      "tools": {
+        "me": {
+          "approval_mode": "approve"
+        },
+        "schema": {
+          "approval_mode": "approve"
+        },
+        "search": {
+          "approval_mode": "approve"
+        },
+        "list_brands": {
+          "approval_mode": "approve"
+        },
+        "get_brand": {
+          "approval_mode": "approve"
+        },
+        "brand_timeline": {
+          "approval_mode": "approve"
+        },
+        "brand_monthly": {
+          "approval_mode": "approve"
+        },
+        "brand_forecast": {
+          "approval_mode": "approve"
+        },
+        "bank_lines": {
+          "approval_mode": "approve"
+        },
+        "soul_read": {
+          "approval_mode": "approve"
+        },
+        "brand_notes": {
+          "approval_mode": "approve"
+        },
+        "get_application": {
+          "approval_mode": "approve"
+        },
+        "list_ucc_filings": {
+          "approval_mode": "approve"
+        },
+        "brand_connections": {
+          "approval_mode": "approve"
+        },
+        "brand_people": {
+          "approval_mode": "approve"
+        },
+        "web_signals": {
+          "approval_mode": "approve"
+        },
+        "list_reviews": {
+          "approval_mode": "approve"
+        },
+        "get_review": {
+          "approval_mode": "approve"
+        },
+        "list_decisions": {
+          "approval_mode": "approve"
+        },
+        "get_decision": {
+          "approval_mode": "approve"
+        },
+        "list_asks": {
+          "approval_mode": "approve"
+        },
+        "list_lines": {
+          "approval_mode": "approve"
+        },
+        "list_draws": {
+          "approval_mode": "approve"
+        },
+        "list_collections": {
+          "approval_mode": "approve"
+        },
+        "tasks": {
+          "approval_mode": "approve"
+        },
+        "nodes": {
+          "approval_mode": "approve"
+        },
+        "agents": {
+          "approval_mode": "approve"
+        },
+        "get_run": {
+          "approval_mode": "approve"
+        },
+        "brand_events": {
+          "approval_mode": "approve"
+        },
+        "brand_monitoring": {
+          "approval_mode": "approve"
+        },
+        "monitoring_signals": {
+          "approval_mode": "approve"
+        },
+        "brand_scorecard": {
+          "approval_mode": "approve"
+        },
+        "brand_sales": {
+          "approval_mode": "approve"
+        },
+        "brand_fraud": {
+          "approval_mode": "approve"
+        },
+        "brand_debt": {
+          "approval_mode": "approve"
+        },
+        "brand_queries": {
+          "approval_mode": "approve"
+        },
+        "brand_contracts": {
+          "approval_mode": "approve"
+        },
+        "book_overview": {
+          "approval_mode": "approve"
+        },
+        "market_overview": {
+          "approval_mode": "approve"
+        },
+        "market_brands": {
+          "approval_mode": "approve"
+        },
+        "universe_overview": {
+          "approval_mode": "approve"
+        },
+        "universe_card": {
+          "approval_mode": "approve"
+        },
+        "universe_signals": {
+          "approval_mode": "approve"
+        },
+        "data_schema": {
+          "approval_mode": "approve"
+        },
+        "sql_query": {
+          "approval_mode": "approve"
+        },
+        "lake_schema": {
+          "approval_mode": "approve"
+        },
+        "lake_query": {
+          "approval_mode": "approve"
+        },
+        "lake_result": {
+          "approval_mode": "approve"
+        }
+      }
+    },
+    "brain": {
+      "type": "http",
+      "url": "https://brain.draft.finance/mcp",
+      "default_tools_approval_mode": "prompt",
+      "tools": {
+        "search": {
+          "approval_mode": "approve"
+        },
+        "context": {
+          "approval_mode": "approve"
+        },
+        "fetch": {
+          "approval_mode": "approve"
+        },
+        "related": {
+          "approval_mode": "approve"
+        },
+        "connection": {
+          "approval_mode": "approve"
+        },
+        "today": {
+          "approval_mode": "approve"
+        },
+        "now": {
+          "approval_mode": "approve"
+        },
+        "primer": {
+          "approval_mode": "approve"
+        }
+      }
+    }
+  }
+}

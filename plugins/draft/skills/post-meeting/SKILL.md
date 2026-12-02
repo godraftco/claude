@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Post this meeting to the team's meetings channel: $ARGUMENTS
 
-You need two connectors: the brain (this plugin) and the person's own Wispr Flow. If no Wispr tools are listed, tell them to add Wispr's connector once with `claude mcp add --transport http wispr https://api.wisprflow.ai/connect/mcp`, then sign in under `/mcp`, and stop.
+You need two connectors: the brain (this plugin) and the person's own Wispr Flow. If no Wispr tools are listed, tell them to add Wispr's connector once with `claude mcp add --transport http wispr https://api.wisprflow.ai/connect/mcp`, then sign in under `/mcp`, and stop. In Codex the one command is `codex mcp add wispr --url https://api.wisprflow.ai/connect/mcp`, which signs in as it adds.
 
 ## 1. Find it
 
