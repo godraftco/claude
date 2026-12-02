@@ -50,12 +50,15 @@ for name, shape in FILES.items():
     pat = re.compile(shape)
     for event, groups in cfg["hooks"].items():
         for g in groups:
+            if not isinstance(g.get("hooks"), list) or not g["hooks"]:
+                print(f"{name} {event}: a group with no hooks")
+                continue
             for h in g["hooks"]:
                 m = pat.match(h.get("command", "")) if h.get("type") == "command" else None
                 if not m or not os.path.isfile(os.path.join(root, m.group(1))):
                     print(f"{name} {event}: {h.get('type')} {h.get('command', '')!r}")
 EOF
-)"
+)" || HOOKCMDS="the hook check itself failed to run: ${HOOKCMDS:-no output}"
 if [ -z "$HOOKCMDS" ]; then ok "every hook runs a script inside the plugin"; else printf '%s\n' "$HOOKCMDS"; bad "a hook runs something other than a script inside the plugin"; fi
 
 # Both hook files, both connector files and every script name no host but the brain and Draft OS.

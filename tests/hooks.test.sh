@@ -65,7 +65,7 @@ say = lambda good, what: print(("ok " if good else "FAIL ") + what)
 say(sorted(codex) == sorted(claude), "Codex has the same connectors as Claude Code")
 reads = {}
 for g in load("hooks/hooks.json")["hooks"]["PreToolUse"]:
-    m = re.fullmatch(r"\^mcp__plugin_draft_([a-z-]+)__\(\?!\(([a-z_|]+)\)\$\)\.\+\$", g["matcher"])
+    m = re.fullmatch(r"\^mcp__plugin_draft_([a-z-]+)__\(\?!\(([a-z_|]+)\)\$\)\.\+\$", g.get("matcher", ""))
     if m:
         reads[m.group(1)] = set(m.group(2).split("|"))
 say(sorted(reads) == sorted(claude), "Claude Code's guard covers every connector")
@@ -85,16 +85,20 @@ manifest = load(".codex-plugin/plugin.json")
 say(manifest.get("mcpServers") == "./codex.mcp.json" and manifest.get("hooks") == "./hooks/codex-hooks.json"
     and manifest.get("skills") == "./skills/", "Codex's manifest points at Codex's connectors, hooks and the skills")
 for skill in sorted(os.listdir(os.path.join(root, "skills"))):
-    by_name = "disable-model-invocation: true" in open(os.path.join(root, "skills", skill, "SKILL.md")).read()
+    text = open(os.path.join(root, "skills", skill, "SKILL.md")).read()
+    front = text.split("\n---", 1)[0].splitlines() if text.startswith("---\n") else []
+    by_name = "disable-model-invocation: true" in front
     policy = os.path.join(root, "skills", skill, "agents", "openai.yaml")
-    hidden = os.path.isfile(policy) and "allow_implicit_invocation: false" in open(policy).read()
+    # The whole file, exactly: nothing else in it could switch the policy back on.
+    hidden = os.path.isfile(policy) and open(policy).read() == "policy:\n  allow_implicit_invocation: false\n"
     say(by_name == hidden, f"{skill}: called by name in Codex exactly when it is in Claude Code")
+print("ok the Codex checks ran to the end")
 EOF
-)"
+)" || fail "the Codex checks crashed before the end"
 while IFS= read -r line; do
   case "$line" in ok\ *) ok "${line#ok }" ;; *) fail "${line#FAIL }" ;; esac
 done <<< "$CODEX"
-[ -n "$CODEX" ] || fail "Codex's files could not be read"
+case "$CODEX" in *"ok the Codex checks ran to the end") ;; *) fail "the Codex checks did not run to the end" ;; esac
 
 printf '\n%s passed, %s failed\n' "$PASSES" "$FAILS"
 [ "$FAILS" = 0 ]

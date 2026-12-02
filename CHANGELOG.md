@@ -3,7 +3,7 @@
 ## 0.4.0
 
 - The plugin installs in Codex as well as Claude Code: `codex plugin marketplace add godraftco/claude`, then `codex plugin add draft@draft`. Draft OS and the brain take a sign-in from Codex since the same day.
-- In Codex the commands are typed with a dollar sign (`$draft:setup`), the session-start note and the per-message hook run once you trust them under `/hooks`, and Codex asks before every write through either connector. That last part is the connectors' approval settings, since Codex has no hook that can ask: a tool that isn't a listed read asks, and a run with approvals off refuses the write.
+- In Codex the commands are typed with a dollar sign (`$draft:setup`), the session-start note and the per-message hook run once you trust them under `/hooks`, and Codex asks before a write through either connector. That last part is the connectors' approval settings, since Codex has no hook that can ask: a tool that isn't a listed read asks unless you told Codex's prompt to remember your yes for it, and a run with approvals off refuses the write.
 - The `draft-researcher` agent stays Claude Code's alone: a Codex plugin can't carry one.
 - Claude Code no longer asks before `universe_overview`, `universe_card` and `universe_signals`, three Draft OS reads the write guard had taken for writes.
 - The check holds Codex's reads, connectors and version to Claude Code's.

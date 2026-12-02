@@ -53,10 +53,10 @@ To turn the per-message hook off, set `DRAFT_CONTEXT=off` in the environment Cla
 
 ## What differs in Codex
 
-The skills, both connectors, the session-start note and the per-message hook are the same. Four things differ, each measured on Codex 0.166.0.
+The skills, both connectors and the per-message hook are the same, and the session-start note says the same things in Codex's words. Four things differ, each measured on Codex 0.166.0.
 
 - **Commands** are typed with a dollar sign: `$draft:setup`, `$draft:today`, `$draft:prep` and the rest.
-- **The write guard** is `plugins/draft/codex.mcp.json`, not a hook. Codex asks before every tool that isn't a listed read. In a run with approvals switched off, such as `codex exec`, a write is refused, never run silently.
+- **The write guard** is `plugins/draft/codex.mcp.json`, not a hook. Codex asks before every tool that isn't a listed read, until you tell its prompt to remember your yes for that tool, which is yours to choose and unlike Claude Code, where the hook asks every time. In a run with approvals switched off, such as `codex exec`, a write is refused, never run silently. The hook's titles reach Codex as a developer message, under the same line saying they're data.
 - **Hooks need your trust.** Codex runs a plugin's hooks only after you review them under `/hooks`, and asks again when an update changes one.
 - **No research agent.** `draft-researcher` is Claude Code's alone.
 
