@@ -41,8 +41,9 @@ fi
 HOOKCMDS="$(python3 - "$PLUGIN" <<'EOF'
 import json, os, re, sys
 root = sys.argv[1]
-# Claude Code's hooks, then Codex's: Codex names the plugin's folder PLUGIN_ROOT, and its session-start hook says
-# which note it wants with one fixed word.
+# The hooks of Claude Code, then of Codex, which names the plugin folder PLUGIN_ROOT and passes its session-start
+# hook one fixed word to say which note it wants. No apostrophe in this block: macOS ships bash 3.2, which reads one
+# inside a here-document inside a command substitution as an open quote and fails far below it.
 FILES = {"hooks/hooks.json": r'^bash "\$\{CLAUDE_PLUGIN_ROOT\}/(hooks/[A-Za-z0-9_-]+\.sh)"$',
          "hooks/codex-hooks.json": r'^bash "\$\{PLUGIN_ROOT\}/(hooks/[A-Za-z0-9_-]+\.sh)"(?: codex)?$'}
 for name, shape in FILES.items():
