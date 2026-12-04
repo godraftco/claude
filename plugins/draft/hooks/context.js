@@ -1,6 +1,7 @@
 // The parsing half of context.sh, run with osascript -l JavaScript, which every Mac has.
-//   prompt <file>   the hook's input JSON: prints the request body {"q": first 500 characters}, or nothing (always
-//                   nothing when the message looks like it holds a secret)
+//   prompt <file> [anywhere]   the hook's input JSON: prints the request body {"q": first 500 characters}, or
+//                   nothing: always when the message looks like it holds a secret, and when it isn't Draft work
+//                   (draftWork), unless "anywhere" is given
 //   format <file>   the brain's reply: prints the fixed heading and at most five cleaned lines, or nothing
 ObjC.import("Foundation");
 
@@ -44,13 +45,57 @@ function cut(s, most) {
   return chars.length <= most ? s : chars.slice(0, most - 1).join("").trim() + String.fromCharCode(0x2026);
 }
 
-function prompt(path) {
-  var p;
-  try { p = JSON.parse(read(path)).prompt; } catch (e) { return ""; }
+// Draft work, the only time the brain is asked (until December 2026 it was asked on every message, in any folder,
+// so titles reached sessions that had nothing to do with Draft):
+// - the session's folder is in a checkout of one of Draft's repositories (a godraftco remote), a worktree of one
+//   included, read from git's own files, so no process is started; or
+// - the message names Draft: Draft mid-sentence or Draft's (so "Draft an email" and "a draft" don't), Draft OS, or
+//   an address at Draft's own domain.
+var NAMES_DRAFT = [/[^.!?\s]\s+Draft\b/, /\bDraft's/, /\bdraft[ -]?os\b/i, /\bdraft\.finance\b/i];
+var DRAFT_REMOTE = /^\s*url\s*=\s*\S*github\.com[:\/]godraftco\//m;
+
+function isFile(path) {
+  var dir = Ref();
+  return $.NSFileManager.defaultManager.fileExistsAtPathIsDirectory(path, dir) && !dir[0];
+}
+
+function parent(path) { return path.replace(/\/+[^\/]*$/, "") || "/"; }
+
+// The folder holding git's config for the repository `dir` is in: .git itself, or for a worktree the folder its
+// .git file points at, then that folder's commondir. Empty when `dir` is in no repository.
+function gitConfig(dir) {
+  for (var d = dir, i = 0; d && i < 40; d = parent(d), i++) {
+    var dot = d.replace(/\/$/, "") + "/.git";
+    if (isFile(dot + "/config")) return dot + "/config";
+    if (isFile(dot)) {
+      var m = /^gitdir:\s*(.+?)\s*$/m.exec(read(dot));
+      if (!m) return "";
+      var gitdir = m[1].charAt(0) === "/" ? m[1] : d + "/" + m[1];
+      var common = read(gitdir + "/commondir").trim();
+      var root = common ? (common.charAt(0) === "/" ? common : gitdir + "/" + common) : gitdir;
+      return root + "/config";
+    }
+    if (d === "/") break;
+  }
+  return "";
+}
+
+function draftWork(input, p) {
+  if (NAMES_DRAFT.some(function (re) { return re.test(p); })) return true;
+  var cwd = typeof input.cwd === "string" && input.cwd.charAt(0) === "/" ? input.cwd
+    : $.NSFileManager.defaultManager.currentDirectoryPath.js;
+  var config = gitConfig(cwd);
+  return !!config && DRAFT_REMOTE.test(read(config));
+}
+
+function prompt(path, anywhere) {
+  var input, p;
+  try { input = JSON.parse(read(path)); p = input.prompt; } catch (e) { return ""; }
   if (typeof p !== "string") return "";
   if (SECRETS.some(function (re) { return re.test(p); })) return "";
   p = clean(p);
   if (Array.from(p).length < MIN_PROMPT || p.charAt(0) === "/") return "";
+  if (anywhere !== "anywhere" && !draftWork(input, p)) return "";
   return JSON.stringify({q: Array.from(p).slice(0, MAX_PROMPT).join("")});
 }
 
@@ -72,7 +117,7 @@ function format(path) {
 
 function run(argv) {
   try {
-    if (argv[0] === "prompt") return prompt(argv[1]);
+    if (argv[0] === "prompt") return prompt(argv[1], argv[2]);
     if (argv[0] === "format") return format(argv[1]);
   } catch (e) {}
   return "";
