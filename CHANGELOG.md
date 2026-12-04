@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- The per-message hook asks the brain only about Draft work: a session in a checkout of one of Draft's repositories (a worktree of one included), or a message that names Draft, Draft OS or an address at Draft's own domain. Anywhere else it asks nothing and makes no network call. `DRAFT_CONTEXT=on` asks on every message, as before; `DRAFT_CONTEXT=off` still never does.
+- The brain now answers the hook only when a message names a person, organisation or brand it knows, so a message about code gets nothing back and the hook prints nothing.
+
 ## 0.4.0
 
 - The plugin installs in Codex as well as Claude Code: `codex plugin marketplace add godraftco/claude`, then `codex plugin add draft@draft`. Draft OS and the brain take a sign-in from Codex since the same day.
