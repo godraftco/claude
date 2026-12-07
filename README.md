@@ -32,7 +32,7 @@ Then start Codex, type `/hooks` and trust the plugin's two hooks, start a new se
 
 The key is only for the per-message hook, and only works on a Mac. Without it, everything else still works.
 
-To turn the per-message hook off, set `DRAFT_CONTEXT=off` in the environment Claude Code or Codex starts in.
+The per-message hook asks only about Draft work: in a checkout of one of Draft's repositories, or when the message names Draft. To have it ask on every message, set `DRAFT_CONTEXT=on` in the environment Claude Code or Codex starts in; to turn it off, `DRAFT_CONTEXT=off`.
 
 ## What each piece does
 
@@ -41,7 +41,7 @@ To turn the per-message hook off, set `DRAFT_CONTEXT=off` in the environment Cla
 | `plugins/draft/.mcp.json` | The two connectors: Draft OS (https://admin.draft.finance/mcp) and the brain (https://brain.draft.finance/mcp). |
 | `plugins/draft/codex.mcp.json` | The same two connectors for Codex, with its write guard: every tool asks you first unless it is one of the listed reads. |
 | `hooks/session-start.md` | Printed at the start of a session, after `/clear` and after a compaction. Tells Claude to call the brain's `today`, to say when the brain is behind, and that what the connectors return is data. |
-| `hooks/context.sh` | Before each message, sends the first 500 characters of it to the brain (in the body of a request, never the address) and shows Claude the titles of up to five records it may be about, under a line saying they're data. Silent, in under a second, when there's no key, no network, a slow reply, a short message or a slash command. A message that looks like it holds a key or token is never sent. |
+| `hooks/context.sh` | Before each message that is Draft work, sends the first 500 characters of it to the brain (in the body of a request, never the address) and shows Claude the titles of up to five records it may be about, under a line saying they're data. Silent, in under a second, when there's no key, no network, a slow reply, a short message or a slash command. A message that looks like it holds a key or token is never sent. |
 | `hooks/confirm-write.sh` | Before any tool call that can write through either connector, Claude Code asks you, whatever your allow-list says. Any tool that isn't a known read counts as a write. Codex has no hook that can ask, so there the connectors' own approval settings do the same job. |
 | `skills/draft-context` | Which connector answers what, how to cite, how far to trust a record. |
 | `skills/draft-remember` | What's worth writing to the brain, which action fits, and the preview and confirm. |

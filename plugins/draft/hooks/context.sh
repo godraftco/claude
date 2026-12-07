@@ -1,5 +1,8 @@
 #!/bin/bash
-# Before each message: ask Draft's brain which records the message may be about, and print at most five titles.
+# Before each message that is Draft work: ask Draft's brain which records the message may be about, and print at most
+# five titles. Draft work is a session in a checkout of one of Draft's repositories, or a message that names Draft
+# (context.js, draftWork); anywhere else the hook asks nothing. DRAFT_CONTEXT=on asks on every message, as the
+# hook did until December 2026; DRAFT_CONTEXT=off never does.
 #
 # Silent, exit 0, whenever anything is missing or wrong: switched off (DRAFT_CONTEXT=off), no key, not a Mac, no
 # network, a slow or failed reply, a short message, a slash command, a message that looks like it holds a secret.
@@ -39,9 +42,10 @@ trap 'rm -rf "$TMP"' EXIT
 chmod 700 "$TMP"
 
 # The hook's input is JSON on stdin; the prompt is one field of it. The script writes the request body, or
-# nothing when the prompt is too short, a slash command, not there, or looks like it holds a secret.
+# nothing when the prompt is too short, a slash command, not there, looks like it holds a secret, or isn't Draft work.
 cat > "$TMP/in.json"
-osascript -l JavaScript "$JS" prompt "$TMP/in.json" > "$TMP/body.json" || exit 0
+WHERE=""; [ "${DRAFT_CONTEXT:-}" = "on" ] && WHERE=anywhere
+osascript -l JavaScript "$JS" prompt "$TMP/in.json" $WHERE > "$TMP/body.json" || exit 0
 [ -s "$TMP/body.json" ] || exit 0
 [ "$(cat "$TMP/body.json")" != "" ] || exit 0
 
