@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Draft OS's `activity` and `activity_detail`: who did what, when and how across every brand you may see (a sign-in, an Ask Draft question, a text, a mail, a connection, a page write, an agent run, a staff action, a signed-out visitor's too), listed or counted with `group_by`, and one happening's words, masked and logged, for Full. Both are reads, so neither asks first, in Claude Code or Codex. `draft-context` says when to use them and the `draft-researcher` agent can.
+
 ## 0.4.1
 
 - The per-message hook asks the brain only about Draft work: a session in a checkout of one of Draft's repositories (a worktree of one included), or a message that names Draft, Draft OS or an address at Draft's own domain. Anywhere else it asks nothing and makes no network call. `DRAFT_CONTEXT=on` asks on every message, as before; `DRAFT_CONTEXT=off` still never does.

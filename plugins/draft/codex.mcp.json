@@ -92,6 +92,12 @@
         "brand_events": {
           "approval_mode": "approve"
         },
+        "activity": {
+          "approval_mode": "approve"
+        },
+        "activity_detail": {
+          "approval_mode": "approve"
+        },
         "brand_monitoring": {
           "approval_mode": "approve"
         },

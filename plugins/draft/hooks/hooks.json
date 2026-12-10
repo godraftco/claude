@@ -23,7 +23,7 @@
         ]
       },
       {
-        "matcher": "^mcp__plugin_draft_draft-os__(?!(me|schema|search|list_brands|get_brand|brand_timeline|brand_monthly|brand_forecast|bank_lines|soul_read|brand_notes|get_application|list_ucc_filings|brand_connections|brand_people|web_signals|list_reviews|get_review|list_decisions|get_decision|list_asks|list_lines|list_draws|list_collections|tasks|nodes|agents|get_run|brand_events|brand_monitoring|monitoring_signals|brand_scorecard|brand_sales|brand_fraud|brand_debt|brand_queries|brand_contracts|book_overview|market_overview|market_brands|universe_overview|universe_card|universe_signals|data_schema|sql_query|lake_schema|lake_query|lake_result)$).+$",
+        "matcher": "^mcp__plugin_draft_draft-os__(?!(me|schema|search|list_brands|get_brand|brand_timeline|brand_monthly|brand_forecast|bank_lines|soul_read|brand_notes|get_application|list_ucc_filings|brand_connections|brand_people|web_signals|list_reviews|get_review|list_decisions|get_decision|list_asks|list_lines|list_draws|list_collections|tasks|nodes|agents|get_run|brand_events|activity|activity_detail|brand_monitoring|monitoring_signals|brand_scorecard|brand_sales|brand_fraud|brand_debt|brand_queries|brand_contracts|book_overview|market_overview|market_brands|universe_overview|universe_card|universe_signals|data_schema|sql_query|lake_schema|lake_query|lake_result)$).+$",
         "hooks": [
           {"type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/confirm-write.sh\"", "timeout": 5}
         ]

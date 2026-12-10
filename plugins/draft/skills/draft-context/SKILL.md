@@ -17,6 +17,7 @@ Two connectors, each signed in as the person and showing only what they may see.
 | A brand's data, figures, bank lines, sales | draft-os | `search` or `list_brands`, then `get_brand` and the `brand_*` tools |
 | A credit decision, review, line or draw on a brand | draft-os | `list_reviews`, `get_review`, `list_decisions`, `get_decision`, `list_lines`, `list_draws` |
 | The Inbox | draft-os | `tasks` |
+| Who did what, when and how: any sign-in, Ask Draft question, text, mail, connection, onboarding step, page write, agent run or staff action, across every brand (a signed-out visitor's too) | draft-os | `activity` with `group_by` (type, person, brand, day) to count, or without it to list newest first; `type: "ask."` for a family, `actor: "visitor:"` for a kind. It holds ids, never words: `activity_detail` gives one happening's words, masked and logged (Full only). Anything it can't group, `sql_query` on the view `activity` |
 
 A credit decision on a brand is Draft OS's. A decision about the company is the brain's. A brand or outside party sits in both: the brain holds what was said and agreed, Draft OS holds the data. For "what do we know about X" ask both, brain first. For a long dig, hand it to the draft-researcher agent.
 
