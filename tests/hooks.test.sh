@@ -14,11 +14,11 @@ O=mcp__plugin_draft_draft-os__
 WRITES="${B}record_meeting ${B}add_action ${B}close_action ${B}move_date ${B}add_note ${B}add_timeline_entry
 ${B}update_provider_state ${B}capture_unfiled ${B}capture_fact ${B}correct ${B}affirm ${B}propose_decision
 ${B}propose_correction ${B}propose_merge ${B}propose_person ${B}a_tool_added_later
-${O}add_note ${O}soul_propose ${O}draft_memo ${O}draft_ask ${O}run_node ${O}ask_agent ${O}task_step ${O}a_tool_added_later ${B}searchx ${B}fetch_all"
+${O}add_note ${O}soul_propose ${O}draft_memo ${O}draft_ask ${O}run_node ${O}ask_agent ${O}task_step ${O}a_tool_added_later ${O}activity_details ${B}searchx ${B}fetch_all"
 # Must not ask: the reads.
 READS="${B}search ${B}context ${B}fetch ${B}related ${B}connection ${B}today ${B}now ${B}primer
 ${O}me ${O}search ${O}list_brands ${O}get_brand ${O}brand_timeline ${O}tasks ${O}sql_query ${O}lake_query ${O}soul_read
-${O}universe_overview ${O}universe_card ${O}universe_signals"
+${O}universe_overview ${O}universe_card ${O}universe_signals ${O}activity ${O}activity_detail"
 # Must not match at all: other servers and other tools.
 OTHERS="mcp__brain__record_meeting mcp__plugin_other_brain__add_note Bash Write"
 
