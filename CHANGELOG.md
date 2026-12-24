@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3
+
+- `draft-writing` no longer bans exclamation marks in Slack. Everywhere else the rule stands.
+- `draft-remember` no longer has Claude wait for a yes on a record of your own work: it shows you the preview, then confirms it. Decisions, corrections, other people's tasks, what someone else said and anything inferred still wait. The brain still takes two calls, and Claude Code and Codex still ask before a write as they did.
+
 ## 0.4.2
 
 - Draft OS's `activity` and `activity_detail`: who did what, when and how across every brand you may see (a sign-in, an Ask Draft question, a text, a mail, a connection, a page write, an agent run, a staff action, a signed-out visitor's too), listed or counted with `group_by`, and one happening's words, masked and logged, for Full. Both are reads, so neither asks first, in Claude Code or Codex. `draft-context` says when to use them and the `draft-researcher` agent can.
