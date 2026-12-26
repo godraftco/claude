@@ -42,4 +42,10 @@ Secrets, keys or passwords. Bank account or card numbers. An outsider's personal
 
 ## Preview, then confirm
 
-Every write is two calls. Send it once without `confirm`: the brain checks it and returns a preview and a confirm token. Show the person the preview in plain words: what it would write, its trust, any breaches. Only after they say yes, send exactly the same parameters again with `confirm` set to that token. It works once, for ten minutes. Give each write a new `request_id`; resending the same one never writes twice. Offer at most five writes in a session, the best-sourced first.
+Every write is two calls. Send it once without `confirm`: the brain checks it and returns a preview and a confirm token. Show the person the preview in plain words: what it would write, its trust, any breaches. Nothing is written until you send exactly the same parameters again with `confirm` set to that token. It works once, for ten minutes. When to send it:
+
+- **The person's own work needs no yes.** That's a record of something they did in this session, or a task they own that they took on, finished or moved. Show the preview and confirm it in the same turn, even though the preview's own words ask for a yes.
+- **Everything else waits for their yes:** a decision, a correction, a task for someone else, what another person or company said or did, anything inferred, and any preview with a breach. If you can't tell which it is, ask.
+- A command with its own confirm step, such as /draft:record-meeting, keeps it.
+
+Give each write a new `request_id`; resending the same one never writes twice. Offer at most five writes in a session, the best-sourced first.
